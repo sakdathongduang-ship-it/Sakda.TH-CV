@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakda Thongduang – Electrical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --surface: #111720;
+    --card: #161d28;
+    --border: #1e2d3d;
+    --accent: #00c9ff;
+    --accent2: #f0a500;
+    --text: #d0dae8;
+    --muted: #5a7089;
+    --heading: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 6vw;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(0,201,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(240,165,0,0.06) 0%, transparent 60%);
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,201,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,201,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 20s linear infinite;
+  }
+
+  @keyframes gridPan {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    color: var(--heading);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+
+  .hero-name span {
+    -webkit-text-stroke: 1px var(--accent);
+    color: transparent;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+
+  .hero-desc {
+    margin-top: 1.5rem;
+    max-width: 540px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.6s 0.65s forwards;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .contact-item svg { color: var(--accent); flex-shrink: 0; }
+  .contact-item:hover { color: var(--accent); }
+
+  .hero-badge {
+    position: absolute;
+    right: 6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+  }
+
+  .badge-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,201,255,0.05);
+    box-shadow: 0 0 40px rgba(0,201,255,0.15);
+  }
+
+  .badge-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .badge-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 5rem 6vw;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--heading);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  /* EXPERTISE GRID */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .expertise-card {
+    background: var(--card);
+    padding: 1.8rem;
+    transition: background 0.2s;
+  }
+  .expertise-card:hover { background: var(--surface); }
+
+  .expertise-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .expertise-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .expertise-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .tl-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .tl-period {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-transform: uppercase;
+  }
+
+  .tl-company {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .tl-projects { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .project-card {
+    background: var(--card);
+    border-left: 3px solid var(--accent2);
+    padding: 0.9rem 1.2rem;
+  }
+
+  .project-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+  }
+
+  .project-date {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-duties {
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* SKILLS BARS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-item { }
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-pct {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .skill-bar {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* CLIENTS */
+  .clients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .client-tag {
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+  }
+  .client-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 6vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">Electrical Engineer · ECMS Specialist</p>
+    <h1 class="hero-name">Sakda<br><span>Thong</span>duang</h1>
+    <p class="hero-title">Commissioning &amp; Construction · 7+ Years Experience</p>
+    <p class="hero-desc">
+      Power Electronics Engineering background with deep expertise in ECMS, BMS, SCADA systems, and PLC programming (Schneider). Proven track record across airport infrastructure, smart grids, data centers, and industrial automation projects.
+    </p>
+    <div class="hero-contacts">
+      <a class="contact-item" href="tel:+66649763795">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.08 2.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        +66 649 763 795
+      </a>
+      <a class="contact-item" href="mailto:sakdathongduang@hotmail.com">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        sakdathongduang@hotmail.com
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/sakda-thongduang" target="_blank">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-3a2 2 0 110-4 2 2 0 010 4z"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="badge-circle">
+      <span class="badge-num">7+</span>
+      <span class="badge-text">Years<br>Experience</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section">
+  <p class="section-label">Core Competencies</p>
+  <h2 class="section-title">Technical Expertise</h2>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="expertise-icon">⚡</div>
+      <div class="expertise-name">ECMS Systems</div>
+      <div class="expertise-desc">Electrical Control & Monitoring Systems — design, installation, and commissioning across major infrastructure projects</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🏗️</div>
+      <div class="expertise-name">BMS</div>
+      <div class="expertise-desc">Building Management Systems — SCADA GUI development, integration, and live commissioning on airport and data center scale</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🖥️</div>
+      <div class="expertise-name">PLC Programming</div>
+      <div class="expertise-desc">Function logic development using Schneider products; PLC panel wiring, testing, and commissioning</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📡</div>
+      <div class="expertise-name">SCADA Development</div>
+      <div class="expertise-desc">GUI development for SWG, EE, BMS, and CPMS systems across airports, railway, and industrial sites</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🔧</div>
+      <div class="expertise-name">Commissioning (CxA)</div>
+      <div class="expertise-desc">Full-cycle testing and commissioning including data cabling, documentation, and handover for Tier III data centers</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📋</div>
+      <div class="expertise-name">Project Engineering</div>
+      <div class="expertise-desc">Site supervision, quantity estimation, material management, contractor scheduling, and consultant coordination</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📐</div>
+      <div class="expertise-name">AutoCAD / Drawings</div>
+      <div class="expertise-desc">Preparation and approval of installation drawings for PLC panels, conduit, and electrical systems</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🔌</div>
+      <div class="expertise-name">Smart Grid</div>
+      <div class="expertise-desc">Smart grid infrastructure experience — Mae Hong Son Smart Grid project under EGAT</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section">
+  <p class="section-label">Career History</p>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <p class="tl-period">Oct 2023 – Present</p>
+      <p class="tl-role">Electrical Engineer</p>
+      <p class="tl-company">Thai Semcon</p>
+      <div class="tl-projects">
+        <div class="project-card">
+          <p class="project-name">NEXT01 – Data Center Tier III 20 MW</p>
+          <p class="project-date">Oct 2023 – Present · GSA-WT-CTA-AUR-TTI</p>
+          <p class="project-duties">
+            Supervised ECMS conduit installation, estimated and calculated work quantities, ordered materials, and coordinated with employer. Conducted testing and commissioning (CxA). Managed data cabling systems and prepared material approval documents.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <p class="tl-period">Mar 2019 – Oct 2023</p>
+      <p class="tl-role">Project Engineer</p>
+      <p class="tl-company">Amplo Engineering</p>
+      <div class="tl-projects">
+        <div class="project-card">
+          <p class="project-name">AOT SCADA CC.1/2 – Suvarnabhumi Airport</p>
+          <p class="project-date">Mar 2019 – Jun 2021 · AOT-PLE</p>
+          <p class="project-duties">
+            Supervised conduit installation, planned contractor work per master schedule. Prepared installation drawings, coordinated with employer, wired PLC and EE panels, conducted T&C, developed SCADA GUI and PLC function logic.
+          </p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">SCADA Low Voltage – Suvarnabhumi Airport</p>
+          <p class="project-date">Aug 2021 – Mar 2022 · AOT</p>
+          <p class="project-duties">
+            Supervised conduit installation, coordinated documentation with employer. Prepared PLC panel installation drawings and performed testing and commissioning.
+          </p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">SCADA &amp; BMS CC.2/1 – Suvarnabhumi Airport</p>
+          <p class="project-date">Mar 2021 – Oct 2023 · AOT-PCE</p>
+          <p class="project-duties">
+            Supervised conduit installation, estimated work quantities, ordered materials, and planned contractor schedule per master plan.
+          </p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">Mae Hong Son Smart Grid</p>
+          <p class="project-date">Sep 2022 – Feb 2023 · EGAT-ITE</p>
+          <p class="project-duties">
+            Prepared installation drawings for PLC panel using AutoCAD; submitted to consultant for approval.
+          </p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">Track Doubling North-Eastern Line – Saraburi</p>
+          <p class="project-date">Apr 2023 – May 2023 · SRT-ITD</p>
+          <p class="project-duties">
+            Wired PLC and EE panels, conducted testing and commissioning. Developed GUI for SCADA system (SWG, EE, BMS).
+          </p>
+        </div>
+        <div class="project-card">
+          <p class="project-name">Essilor Thailand – Rayong</p>
+          <p class="project-date">May 2023 – Oct 2023 · Essilor-ITE</p>
+          <p class="project-duties">
+            Developed GUI for SCADA system covering SWG, EE, BMS, and CPMS modules.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <p class="section-label">Technical Proficiency</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid" id="skillsGrid">
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">ECMS / BMS Systems</span><span class="skill-pct">95%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="95"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">SCADA Development</span><span class="skill-pct">90%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">PLC Programming (Schneider)</span><span class="skill-pct">88%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Commissioning & Testing (CxA)</span><span class="skill-pct">92%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="92"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">AutoCAD</span><span class="skill-pct">80%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Project Site Management</span><span class="skill-pct">85%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Data Center Infrastructure</span><span class="skill-pct">82%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="82"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Electrical Fault Finding</span><span class="skill-pct">88%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="section">
+  <p class="section-label">Project References</p>
+  <h2 class="section-title">Clients & Organizations</h2>
+  <div class="clients-list">
+    <span class="client-tag">AOT – Airports of Thailand</span>
+    <span class="client-tag">EGAT</span>
+    <span class="client-tag">SRT – State Railway</span>
+    <span class="client-tag">EssilorLuxottica</span>
+    <span class="client-tag">GSA</span>
+    <span class="client-tag">Aurecon</span>
+    <span class="client-tag">CTA</span>
+    <span class="client-tag">WT</span>
+    <span class="client-tag">ITD</span>
+    <span class="client-tag">PCE</span>
+    <span class="client-tag">ITE</span>
+    <span class="client-tag">TTI</span>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div style="border-left: 3px solid var(--accent); padding-left: 1.5rem;">
+    <p class="tl-period">Aug 2014 – Apr 2023</p>
+    <p class="tl-role" style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--heading);text-transform:uppercase;">Bachelor of Engineering</p>
+    <p style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;color:var(--accent2);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin:.3rem 0 .5rem;">Power Electronics Engineering Technology</p>
+    <p style="font-size:.9rem;color:var(--muted);">King Mongkut's University of Technology North Bangkok (KMUTNB)</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Sakda Thongduang</div>
+  <div class="footer-copy">Electrical Engineer · ECMS Specialist · Bangkok, Thailand</div>
+</footer>
+
+<script>
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const grid = document.getElementById('skillsGrid');
+  if (grid) observer.observe(grid);
+</script>
+</body>
+</html>
